@@ -5,7 +5,7 @@
 // WhatsApp / email instead of showing a payment QR/link.
 // ============================================================
 const CONFIG = {
-  UPI_ID: "your-upi-id@bank",        // TODO: replace with the real UPI ID
+  UPI_ID: "sanjaynishad2051@ybl",    // store owner's UPI ID (set 2026-12-27)
   SUPPORT_EMAIL: "haribhai4646@gmail.com", // store's public business email (Instagram profile)
   WHATSAPP_NUMBER: "",               // TODO: e.g. "919876543210" (country code + number)
   STORE_NAME: "Shevoy Fashion",
@@ -583,11 +583,11 @@ $("#placeOrderBtn").addEventListener("click", () => {
     status: pendingOrder.payment === "UPI" ? "Payment Verification Pending" : "Order Placed"
   };
   if (order.payment === "UPI") {
-    // Order-specific amount with unique paise makes manual UPI
-    // verification easy and unambiguous. Paise are added on top,
-    // so the protected price floor is never crossed.
-    const paise = (now % 89) + 10; // 10–98 paise
-    order.payableExact = order.payable + paise / 100;
+    // The payable amount is locked to the exact order amount.
+    // It is passed in the UPI link's "am" parameter so the customer's
+    // UPI app opens with this fixed amount; the order is verified
+    // manually against this exact amount + Order ID in the note.
+    order.payableExact = order.payable;
   }
   saveOrder(order);
   cart = []; saveCart();
@@ -606,8 +606,9 @@ function renderConfirmation(order) {
       "&cu=INR&tn=" + encodeURIComponent("Order " + order.id);
     upiHTML = `<div class="utr-box">
       <p><strong>Pay ${inrExact(order.payableExact)}</strong> to UPI ID <strong>${esc(CONFIG.UPI_ID)}</strong></p>
-      <p class="note">Please pay the exact amount including paise, and write your Order ID
-        <strong>${esc(order.id)}</strong> in the payment note. This helps us verify your payment quickly.</p>
+      <p class="note">The amount is fixed for your order — please do not change it.
+        Your Order ID <strong>${esc(order.id)}</strong> is added in the payment note automatically.
+        Payments with a different amount cannot be verified.</p>
       <a class="btn btn-gold btn-block" href="${upiLink}">Pay with UPI App</a>
       <label style="margin-top:16px;">UTR / Transaction Number *
         <input type="text" id="utrInput" placeholder="Enter UTR number after payment">
