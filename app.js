@@ -170,10 +170,12 @@ function renderProducts() {
         <p class="card-name" data-open="${p.id}">${esc(p.name)}</p>
         <p class="card-rating"><span class="stars">${stars(p.rating)}</span> ${p.rating ? Number(p.rating).toFixed(1) : ""}</p>
         ${priceHTML(p)}
-        <div class="card-actions">
+        ${p.inStock === false
+          ? `<div class="card-actions"><button type="button" class="btn btn-sm btn-oos" disabled>Out of Stock</button></div>`
+          : `<div class="card-actions">
           <button type="button" class="btn btn-outline btn-sm" data-add="${p.id}">Add to Cart</button>
           <button type="button" class="btn btn-primary btn-sm" data-buy="${p.id}">Buy Now</button>
-        </div>
+        </div>`}
       </div>
     </article>`;
   }).join("");
@@ -239,8 +241,10 @@ function openProduct(id) {
           <button type="button" class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-outline" id="modalAdd">Add to Cart</button>
-          <button type="button" class="btn btn-primary" id="modalBuy">Buy Now</button>
+          ${p.inStock === false
+            ? `<button type="button" class="btn btn-oos" disabled>Out of Stock</button>`
+            : `<button type="button" class="btn btn-outline" id="modalAdd">Add to Cart</button>
+          <button type="button" class="btn btn-primary" id="modalBuy">Buy Now</button>`}
         </div>
         <p class="return-note">Cash on Delivery available at ${inr(codPrice(p))}.
           ${off ? `MRP ${inr(p.mrp)}.` : ""}
@@ -290,11 +294,11 @@ function openProduct(id) {
     modalState.qty = Math.min(10, modalState.qty + 1);
     $("#qtyValue").textContent = modalState.qty;
   });
-  $("#modalAdd").addEventListener("click", () => {
+  $("#modalAdd")?.addEventListener("click", () => {
     addToCart(modalState.id, modalState.size, modalState.color, modalState.qty);
     closeModal(); openCart();
   });
-  $("#modalBuy").addEventListener("click", () => {
+  $("#modalBuy")?.addEventListener("click", () => {
     addToCart(modalState.id, modalState.size, modalState.color, modalState.qty);
     closeModal(); showView("checkout");
   });

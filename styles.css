@@ -373,3 +373,5 @@ input[type="file"] { margin-top: 6px; font-family: inherit; }
   box-shadow: var(--shadow); max-width: 92vw; text-align: center;
 }
 .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+.btn-oos { background:#e8e0d8; color:#8a7a6a; border:1.5px solid #d8cbbd; cursor:not-allowed; width:100%; }
