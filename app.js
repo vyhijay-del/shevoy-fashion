@@ -6,7 +6,7 @@
 // ============================================================
 const CONFIG = {
   UPI_ID: "sanjaynishad2051@ybl",    // store owner's UPI ID (set 2026-12-27)
-  SUPPORT_EMAIL: "haribhai4646@gmail.com", // store's public business email (Instagram profile)
+  SUPPORT_EMAIL: "shevoy-fashion@muse.ai", // order intake mailbox (Muse reads, forwards to owner)
   WHATSAPP_NUMBER: "",               // TODO: e.g. "919876543210" (country code + number)
   STORE_NAME: "Shevoy Fashion",
   ONLINE_DISCOUNT_PERCENT: 5,        // extra discount for UPI payment
