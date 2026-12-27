@@ -176,5 +176,279 @@ window.PRODUCTS = [
     colors: [],
     meeshoUrl: "https://www.meesho.com/new-stylish-handbag-girls/p/91utkk",
     description: "Stylish PU handbag for daily use, with room for your everyday essentials. Goes with both ethnic and casual outfits."
+  },
+  {
+    id: "SF-P009",
+    name: "Men's Silver Chain Analog Watch \u2013 Green Dial",
+    category: "Watches",
+    images: [
+      "https://images.meesho.com/images/products/406416140/reeql_512.webp?width=512",
+      "https://images.meesho.com/images/products/406416140/q83tr_512.webp?width=512",
+      "https://images.meesho.com/images/products/406416140/8lfy1_512.webp?width=512",
+      "https://images.meesho.com/images/products/406416140/mwzeh_512.webp?width=512"
+    ],
+    mrp: 250,
+    costPrice: 245,
+    shipping: 0,
+    margin: 80,
+    returnDays: 7,
+    rating: 4.1,
+    sizes: ["Free Size"],
+    colors: [],
+    meeshoUrl: "https://www.meesho.com/silver-stainless-chain-green-dial-mens-boys-analog-watch/p/6pywp8",
+    description: "Silver stainless-steel chain analog watch with a green dial for men and boys. A smart everyday and party look.",
+    keywords: "watch men boys analog ghadi"
+  },
+  {
+    id: "SF-P010",
+    name: "Women's Rose Gold Analog Watch",
+    category: "Watches",
+    images: [
+      "https://images.meesho.com/images/products/460533952/t4ktd_512.webp?width=512",
+      "https://images.meesho.com/images/products/460533952/mvebm_512.webp?width=512",
+      "https://images.meesho.com/images/products/460533952/pltnc_512.webp?width=512"
+    ],
+    mrp: 0,
+    costPrice: 183,
+    shipping: 0,
+    margin: 70,
+    returnDays: 7,
+    rating: 4.3,
+    sizes: ["Free Size"],
+    colors: ["Rose Gold"],
+    meeshoUrl: "https://www.meesho.com/trendy-women-analog-watch-for-women-and-girls-watch/p/7m6u9s",
+    description: "Trendy rose gold analog watch for women and girls. Pairs beautifully with ethnic and western outfits.",
+    keywords: "watch women girls analog ghadi"
+  },
+  {
+    id: "SF-P011",
+    name: "Manual Vegetable & Fruit Chopper 450ml",
+    category: "Kitchen Tools",
+    images: [
+      "https://images.meesho.com/images/products/224092807/bjr0t_512.webp?width=512",
+      "https://images.meesho.com/images/products/224092807/4jvkl_512.webp?width=512",
+      "https://images.meesho.com/images/products/224092807/tuy4g_512.webp?width=512"
+    ],
+    mrp: 0,
+    costPrice: 124,
+    shipping: 0,
+    margin: 50,
+    returnDays: 7,
+    rating: 4.1,
+    sizes: ["Free Size"],
+    colors: ["Green"],
+    meeshoUrl: "https://www.meesho.com/compact-chopper-with-blades-effortlessly-chopping-big-size-kitchen-dori-handy-vegetable-and-fruit-manual-onion-dry-fruit-salad-maker-vegetable-quick-chopper-450-ml-green/p/3pf347",
+    description: "Handy pull-cord chopper for onion, vegetables, fruits and dry fruits. Chop salad in seconds without electricity.",
+    keywords: "kitchen chopper vegetable cutter gadget"
+  },
+  {
+    id: "SF-P012",
+    name: "Rechargeable USB Milk & Coffee Frother",
+    category: "Kitchen Tools",
+    images: [
+      "https://images.meesho.com/images/products/629148694/qduuz_512.webp?width=512",
+      "https://images.meesho.com/images/products/629148694/b5etl_512.webp?width=512",
+      "https://images.meesho.com/images/products/629148694/nnwys_512.webp?width=512"
+    ],
+    mrp: 180,
+    costPrice: 176,
+    shipping: 0,
+    margin: 60,
+    returnDays: 7,
+    rating: 4.3,
+    sizes: ["Free Size"],
+    colors: ["Black"],
+    meeshoUrl: "https://www.meesho.com/wappler-coffee-frother-rechargeable-hand-blender-usb-milk-frother-with-stand-for-lattes-cappuccinos-matcha-electric-whisk-with-usb-cable-stand-manual-for-coffee-lovers/p/aeku8m",
+    description: "USB rechargeable frother with stand for cappuccino, latte and matcha at home. Cafe-style foam in seconds.",
+    keywords: "kitchen coffee frother milk blender gadget"
+  },
+  {
+    id: "SF-P013",
+    name: "M19 Wireless Bluetooth Earbuds with LED Display Case",
+    category: "Earbuds",
+    images: [
+      "https://images.meesho.com/images/products/1202267204/fmcl5_512.webp?width=512",
+      "https://images.meesho.com/images/products/1202267204/uf7af_512.webp?width=512",
+      "https://images.meesho.com/images/products/1202267204/j0tha_512.webp?width=512"
+    ],
+    mrp: 0,
+    costPrice: 313,
+    shipping: 0,
+    margin: 100,
+    returnDays: 7,
+    rating: 4.2,
+    sizes: ["Free Size"],
+    colors: [],
+    meeshoUrl: "https://www.meesho.com/m19-wireless-bluetooth-earbuds-with-led-display-wireless-charging-case-touch-control-bb150/p/jvsrb8",
+    description: "Wireless Bluetooth earbuds with LED battery display case and touch control. Clear sound for music and calls.",
+    keywords: "airpods earbuds wireless bluetooth earphones"
+  },
+  {
+    id: "SF-P014",
+    name: "Bluetooth 5.3 TWS Wireless Earbuds \u2013 Black",
+    category: "Earbuds",
+    images: [
+      "https://images.meesho.com/images/products/671126976/y9fif_512.webp?width=512",
+      "https://images.meesho.com/images/products/671126976/cmyv2_512.webp?width=512",
+      "https://images.meesho.com/images/products/671126976/h9np2_512.webp?width=512"
+    ],
+    mrp: 0,
+    costPrice: 258,
+    shipping: 0,
+    margin: 90,
+    returnDays: 7,
+    rating: 4.0,
+    sizes: ["Free Size"],
+    colors: ["Black"],
+    meeshoUrl: "https://www.meesho.com/wireless-earbuds-bluetooth-53-tws-earphones-tws-earphones-full-touch-control-headphone-built-in-microphone-immersive-sound-quality-black/p/b3kkw0",
+    description: "Bluetooth 5.3 true-wireless earbuds with touch control and built-in microphone. Comfortable fit, immersive sound.",
+    keywords: "airpods earbuds wireless bluetooth earphones"
+  },
+  {
+    id: "SF-P015",
+    name: "Mini Bluetooth Speaker with LED Light",
+    category: "Speakers",
+    images: [
+      "https://images.meesho.com/images/products/671137342/0xzjz_512.webp?width=512",
+      "https://images.meesho.com/images/products/671137342/namh3_512.webp?width=512",
+      "https://images.meesho.com/images/products/671137342/royt4_512.webp?width=512"
+    ],
+    mrp: 0,
+    costPrice: 264,
+    shipping: 0,
+    margin: 90,
+    returnDays: 7,
+    rating: 4.0,
+    sizes: ["Free Size"],
+    colors: [],
+    meeshoUrl: "https://www.meesho.com/mini-portable-wireless-bluetooth-speaker-with-led-light-metallic-finish-multicolor-bluetooth-speaker-wireless-speaker-mini-speaker/p/b3ksvy",
+    description: "Portable mini Bluetooth speaker with LED light and metallic finish. Small size, fun party sound anywhere.",
+    keywords: "speaker bluetooth mini portable"
+  },
+  {
+    id: "SF-P016",
+    name: "Pocket-Size Mini Bluetooth Speaker with Mic",
+    category: "Speakers",
+    images: [
+      "https://images.meesho.com/images/products/1098027329/bbrpu_512.webp?width=512",
+      "https://images.meesho.com/images/products/1098027329/ephb3_512.webp?width=512",
+      "https://images.meesho.com/images/products/1098027329/7zlzm_512.webp?width=512"
+    ],
+    mrp: 267,
+    costPrice: 258,
+    shipping: 0,
+    margin: 90,
+    returnDays: 7,
+    rating: 4.1,
+    sizes: ["Free Size"],
+    colors: [],
+    meeshoUrl: "https://www.meesho.com/dd-bluetooth-speakers-portable-small-pocket-size-super-mini-wireless-speaker-tiny-body-loud-voice-with-microphone-for-smartphones-multicolor-stardard/p/i5qjb5",
+    description: "Super mini pocket Bluetooth speaker with microphone. Tiny body, loud voice \u2014 carry your music everywhere.",
+    keywords: "speaker bluetooth mini portable"
+  },
+  {
+    id: "SF-P017",
+    name: "Pure Cotton Sambalpuri Ikat Printed Saree",
+    category: "Sarees",
+    images: [
+      "https://images.meesho.com/images/products/467830800/939hv_512.webp?width=512",
+      "https://images.meesho.com/images/products/467830800/wey9x_512.webp?width=512",
+      "https://images.meesho.com/images/products/467830800/tptqe_512.webp?width=512"
+    ],
+    mrp: 0,
+    costPrice: 473,
+    shipping: 0,
+    margin: 140,
+    returnDays: 7,
+    rating: 4.2,
+    sizes: ["Free Size"],
+    colors: [],
+    meeshoUrl: "https://www.meesho.com/pure-cotton-sambalpuri-printed-saree-pasapalli-ikat/p/7qj8k0",
+    description: "Pure cotton Sambalpuri Pasapalli Ikat printed saree. Traditional Odisha weave look, comfortable for all-day wear.",
+    keywords: "saree cotton sambalpuri ikat sari"
+  },
+  {
+    id: "SF-P018",
+    name: "Chiffon Printed Daily Wear Saree",
+    category: "Sarees",
+    images: [
+      "https://images.meesho.com/images/products/463544407/su99f_512.webp?width=512",
+      "https://images.meesho.com/images/products/463544407/3pfuz_512.webp?width=512",
+      "https://images.meesho.com/images/products/463544407/a3ift_512.webp?width=512"
+    ],
+    mrp: 0,
+    costPrice: 308,
+    shipping: 0,
+    margin: 100,
+    returnDays: 7,
+    rating: 4.0,
+    sizes: ["Free Size"],
+    colors: [],
+    meeshoUrl: "https://www.meesho.com/elegant-chiffon-printed-daily-wear-saree-lightweight-stylish-printed-daily-and-party-wear-saree/p/7nzd5j",
+    description: "Lightweight chiffon printed saree for daily and party wear. Soft drape with an elegant print.",
+    keywords: "saree chiffon printed sari"
+  },
+  {
+    id: "SF-P019",
+    name: "Rayon Anarkali Kurti Palazzo Dupatta Set",
+    category: "Kurtis",
+    images: [
+      "https://images.meesho.com/images/products/607970240/btk5o_512.webp?width=512",
+      "https://images.meesho.com/images/products/607970240/ynpbn_512.webp?width=512",
+      "https://images.meesho.com/images/products/607970240/5pspb_512.webp?width=512"
+    ],
+    mrp: 0,
+    costPrice: 487,
+    shipping: 0,
+    margin: 140,
+    returnDays: 7,
+    rating: 4.1,
+    sizes: ["XS", "S", "M", "L", "XXL"],
+    colors: [],
+    meeshoUrl: "https://www.meesho.com/women-rayon-anarkali-kurti-pallazo-dupatta-set/p/a1ywu8",
+    description: "Flowy rayon Anarkali kurti with palazzo and dupatta. A graceful festive and party outfit.",
+    keywords: "kurti anarkali palazzo suit set"
+  },
+  {
+    id: "SF-P020",
+    name: "Baby Dungaree Clothing Set (0\u20131 Year)",
+    category: "Kidswear",
+    images: [
+      "https://images.meesho.com/images/products/384273581/xnnsu_512.webp?width=512",
+      "https://images.meesho.com/images/products/384273581/b5yfb_512.webp?width=512",
+      "https://images.meesho.com/images/products/384273581/hpad1_512.webp?width=512"
+    ],
+    mrp: 147,
+    costPrice: 143,
+    shipping: 0,
+    margin: 50,
+    returnDays: 7,
+    rating: 4.2,
+    sizes: ["0-2 Months", "2-6 Months", "6-12 Months"],
+    colors: [],
+    meeshoUrl: "https://www.meesho.com/lipbra-baby-boy-and-baby-girl-beautifull-dungaree-kids-dungaree-baby-dungaree-dungaree-for-baby-dungaree-for-kids-baby-clothing-set-baby-clothe-baby-clothes-clothes-for-baby-baby-frock-frock-for-baby-baby-clothes-for-summer/p/6csbe5",
+    description: "Cute dungaree clothing set for baby boys and girls. Soft and comfortable for your little one.",
+    keywords: "kids baby dungaree kidswear children"
+  },
+  {
+    id: "SF-P021",
+    name: "Boys Cotton Top & Bottom Set",
+    category: "Kidswear",
+    images: [
+      "https://images.meesho.com/images/products/440654463/ecasr_512.webp?width=512",
+      "https://images.meesho.com/images/products/440654463/fieki_512.webp?width=512",
+      "https://images.meesho.com/images/products/440654463/pmsch_512.webp?width=512"
+    ],
+    mrp: 0,
+    costPrice: 249,
+    shipping: 0,
+    margin: 80,
+    returnDays: 7,
+    rating: 4.4,
+    sizes: ["2-3 Years", "3-4 Years", "4-5 Years", "5-6 Years"],
+    colors: [],
+    meeshoUrl: "https://www.meesho.com/boys-top-and-bottom-set/p/7acr5r",
+    description: "Cotton top and bottom set for boys. Comfortable daily wear in fun styles.",
+    keywords: "kids boys kidswear children set"
   }
 ];

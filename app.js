@@ -137,11 +137,23 @@ function priceHTML(p) {
     <div class="price-upi">Pay online via UPI: ${inr(onlinePrice(p))} (extra ${CONFIG.ONLINE_DISCOUNT_PERCENT}% off)</div>`;
 }
 
+const SEARCH_SYNONYMS = {
+  airpods: "earbuds wireless bluetooth", earphone: "earbuds", earphones: "earbuds",
+  watch: "watches", ghadi: "watches", kids: "kidswear children", bachche: "kidswear",
+  kitchen: "kitchen tools gadgets", speaker: "speakers bluetooth", sari: "sarees",
+  suit: "kurtis kurti set", bag: "handbags purse", necklace: "jewellery", jhumka: "jewellery"
+};
 function renderProducts() {
-  const query = ($("#searchInput").value || "").trim().toLowerCase();
-  const list = (window.PRODUCTS || []).filter((p) =>
-    (activeCategory === "All" || p.category === activeCategory) &&
-    (!query || (p.name + " " + p.category).toLowerCase().includes(query)));
+  const rawQuery = ($("#searchInput").value || "").trim().toLowerCase();
+  const words = rawQuery.split(/\s+/).filter(Boolean)
+    .flatMap((w) => [w, ...(SEARCH_SYNONYMS[w] || "").split(" ").filter(Boolean)]);
+  const list = (window.PRODUCTS || []).filter((p) => {
+    if (activeCategory !== "All" && p.category !== activeCategory) return false;
+    if (!words.length) return true;
+    const haystack = (p.name + " " + p.category + " " + (p.description || "") + " " +
+      (p.keywords || "") + " " + (p.colors || []).join(" ")).toLowerCase();
+    return words.some((w) => haystack.includes(w));
+  });
   $("#noResults").hidden = list.length > 0;
   $("#productGrid").innerHTML = list.map((p) => {
     const images = productImages(p);
