@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shevoy Fashion — Sarees, Kurtis, Jewellery & More</title>
+<meta name="description" content="Shevoy Fashion: women's ethnic fashion — sarees, kurtis, dupattas, jewellery and handbags. Cash on Delivery and UPI payment available.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#" data-nav="home">
+      <span class="logo-mark">S</span>
+      <span class="logo-text">Shevoy <em>Fashion</em></span>
+    </a>
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Search sarees, kurtis, jewellery..." aria-label="Search products">
+    </div>
+    <nav class="header-nav">
+      <button type="button" class="nav-link" data-nav="home">Shop</button>
+      <button type="button" class="nav-link" data-nav="track">Track Order</button>
+      <button type="button" class="nav-link" data-nav="cancel">Cancel Order</button>
+      <button type="button" class="nav-link" data-nav="return">Return Order</button>
+      <button type="button" class="cart-btn" id="cartBtn" aria-label="Open cart">
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HOME / SHOP ============ -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <h1>Ethnic Elegance, Delivered to Your Door</h1>
+      <p>Sarees, kurtis, dupattas, jewellery and handbags — handpicked styles at honest prices.
+         Cash on Delivery available. Pay online via UPI and save extra 5%.</p>
+      <div class="hero-badges">
+        <span>Cash on Delivery</span>
+        <span>Extra 5% off on UPI payment</span>
+        <span>Easy returns on eligible items</span>
+      </div>
+    </div>
+
+    <div class="chips" id="categoryChips" role="tablist" aria-label="Product categories"></div>
+
+    <div class="product-grid" id="productGrid"></div>
+    <p class="empty-note" id="noResults" hidden>No products match your search. Please try a different word or category.</p>
+  </section>
+
+  <!-- ============ CHECKOUT ============ -->
+  <section id="view-checkout" class="view">
+    <h2 class="page-title">Checkout</h2>
+    <div class="checkout-layout">
+      <form id="checkoutForm" novalidate>
+        <h3>Delivery Details</h3>
+        <label>Full Name *
+          <input type="text" id="coName" autocomplete="name" required placeholder="e.g. Priya Sharma">
+        </label>
+        <label>Mobile Number (10 digits) *
+          <input type="tel" id="coMobile" autocomplete="tel" inputmode="numeric" maxlength="10" required placeholder="e.g. 9876543210">
+        </label>
+        <label>Email Address *
+          <input type="email" id="coEmail" autocomplete="email" required placeholder="e.g. priya@example.com">
+        </label>
+        <label>Full Address (House No., Street, Area) *
+          <textarea id="coAddress" rows="3" autocomplete="street-address" required placeholder="House / flat number, street, area"></textarea>
+        </label>
+        <div class="form-row">
+          <label>PIN Code (6 digits) *
+            <input type="text" id="coPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" required placeholder="e.g. 110001">
+          </label>
+          <label>Landmark
+            <input type="text" id="coLandmark" placeholder="Near school, temple, etc.">
+          </label>
+        </div>
+        <p class="pin-status" id="pinStatus"></p>
+        <div class="form-row">
+          <label>City *
+            <input type="text" id="coCity" autocomplete="address-level2" required placeholder="City">
+          </label>
+          <label>State *
+            <input type="text" id="coState" autocomplete="address-level1" required placeholder="State">
+          </label>
+        </div>
+
+        <h3>Payment Method</h3>
+        <div class="payment-options" id="paymentOptions"></div>
+        <p class="form-error" id="checkoutError" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block">Review Order</button>
+      </form>
+
+      <aside class="order-summary">
+        <h3>Order Summary</h3>
+        <div id="checkoutItems"></div>
+        <div class="summary-lines" id="checkoutTotals"></div>
+      </aside>
+    </div>
+
+    <div id="reviewBox" class="review-box" hidden>
+      <h3>Please Confirm Your Order</h3>
+      <div id="reviewDetails"></div>
+      <label class="checkbox-label">
+        <input type="checkbox" id="addressConfirm">
+        I confirm that my name, mobile number and delivery address above are correct.
+      </label>
+      <p class="form-error" id="reviewError" role="alert"></p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline" id="backToFormBtn">Edit Details</button>
+        <button type="button" class="btn btn-primary" id="placeOrderBtn">Place Order</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORDER CONFIRMATION ============ -->
+  <section id="view-confirmation" class="view">
+    <div class="confirmation-card" id="confirmationCard"></div>
+  </section>
+
+  <!-- ============ TRACK ORDER ============ -->
+  <section id="view-track" class="view">
+    <h2 class="page-title">Track Your Order</h2>
+    <form id="trackForm" class="simple-form" novalidate>
+      <label>Order ID *
+        <input type="text" id="trackOrderId" required placeholder="e.g. SF1735689600000">
+      </label>
+      <label>Mobile Number Used for the Order *
+        <input type="tel" id="trackMobile" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number">
+      </label>
+      <p class="form-error" id="trackError" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block">Track Order</button>
+    </form>
+    <div id="trackResult"></div>
+  </section>
+
+  <!-- ============ CANCEL ORDER ============ -->
+  <section id="view-cancel" class="view">
+    <h2 class="page-title">Cancel Your Order</h2>
+    <form id="cancelForm" class="simple-form" novalidate>
+      <label>Order ID *
+        <input type="text" id="cancelOrderId" required placeholder="e.g. SF1735689600000">
+      </label>
+      <label>Mobile Number Used for the Order *
+        <input type="tel" id="cancelMobile" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number">
+      </label>
+      <label>Reason for Cancellation *
+        <select id="cancelReason" required>
+          <option value="">Select a reason</option>
+          <option>Ordered by mistake</option>
+          <option>Found a better price</option>
+          <option>Delivery is taking too long</option>
+          <option>Wrong size / colour selected</option>
+          <option>Changed my mind</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <p class="form-error" id="cancelError" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block">Request Cancellation</button>
+      <p class="note">Cancellation is possible before the order is shipped. If your order has already
+        been shipped, please refuse the delivery or use the Return Order option after delivery.</p>
+    </form>
+    <div id="cancelResult"></div>
+  </section>
+
+  <!-- ============ RETURN ORDER ============ -->
+  <section id="view-return" class="view">
+    <h2 class="page-title">Return Your Order</h2>
+    <form id="returnForm" class="simple-form" novalidate>
+      <label>Order ID *
+        <input type="text" id="returnOrderId" required placeholder="e.g. SF1735689600000">
+      </label>
+      <label>Mobile Number Used for the Order *
+        <input type="tel" id="returnMobile" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number">
+      </label>
+      <label>Your Name *
+        <input type="text" id="returnName" required placeholder="Full name">
+      </label>
+      <label>Pickup Address *
+        <textarea id="returnAddress" rows="3" required placeholder="Full address for pickup"></textarea>
+      </label>
+      <label>PIN Code (6 digits) *
+        <input type="text" id="returnPin" inputmode="numeric" maxlength="6" required placeholder="e.g. 110001">
+      </label>
+      <label>Reason for Return *
+        <select id="returnReason" required>
+          <option value="">Select a reason</option>
+          <option>Damaged product received</option>
+          <option>Wrong product received</option>
+          <option>Size / fit issue</option>
+          <option>Quality not as expected</option>
+          <option>Changed my mind</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Product Photo *
+        <input type="file" id="returnPhoto" accept="image/*" required>
+      </label>
+      <img id="returnPhotoPreview" class="photo-preview" alt="Selected product photo preview" hidden>
+      <p class="note">The photo preview is shown here only. Please also send the product photo to us on
+        WhatsApp or email so we can verify the return quickly.</p>
+      <p class="form-error" id="returnError" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block">Request Return</button>
+    </form>
+    <div id="returnResult"></div>
+  </section>
+
+  <!-- ============ POLICIES ============ -->
+  <section id="view-policies" class="view">
+    <h2 class="page-title">Our Policies</h2>
+    <div class="policy-block">
+      <h3>About Shevoy Fashion</h3>
+      <p>Shevoy Fashion is an online store for women's ethnic fashion. Our products are sourced from
+         trusted suppliers and carefully selected for quality and value. Follow us on Instagram
+         <strong>@shevoy_off</strong> for new arrivals and styling ideas.</p>
+    </div>
+    <div class="policy-block">
+      <h3>Shipping Policy</h3>
+      <p>Orders are usually dispatched within 2–3 business days and delivered within 5–7 business days,
+         depending on your PIN code. Shipping charges, if any, are included in the price shown on the
+         product page. Please make sure your address and mobile number are correct so the delivery
+         partner can reach you.</p>
+    </div>
+    <div class="policy-block">
+      <h3>Payment Policy</h3>
+      <p>We accept Cash on Delivery (COD) at the full listed price. If you pay online via UPI, you get
+         an extra 5% discount. UPI payments are verified manually — after paying, please share your UTR
+         number and payment screenshot so we can confirm your order quickly.</p>
+    </div>
+    <div class="policy-block">
+      <h3>Cancellation Policy</h3>
+      <p>You can request cancellation from the Cancel Order page using your Order ID and mobile number.
+         Orders can be cancelled before they are shipped. If the order has already been shipped, please
+         refuse the delivery or request a return after delivery.</p>
+    </div>
+    <div class="policy-block">
+      <h3>Returns &amp; Refund Policy</h3>
+      <p>Eligible products can be returned within the return window shown on the product page, counted
+         from the delivery date. The product must be unused and in its original condition. To request a
+         return, use the Return Order page with your Order ID, mobile number and a product photo.
+         Refunds for prepaid (UPI) orders are processed to the same UPI account after the returned
+         product is received and checked.</p>
+    </div>
+    <div class="policy-block">
+      <h3>Privacy Policy</h3>
+      <p>We collect only the details needed to process and deliver your order — your name, mobile number,
+         email and delivery address. We do not sell your personal information. Your details are shared
+         only with our supplier and delivery partners for fulfilling your order.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Product detail modal -->
+<div class="modal-overlay" id="productModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<div class="drawer-overlay" id="cartOverlay" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button type="button" class="modal-close" id="cartClose" aria-label="Close cart">&times;</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</aside>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-logo">Shevoy Fashion</p>
+      <p>Women's ethnic fashion, sourced from trusted suppliers and delivered across India.</p>
+      <p>Instagram: <a href="https://www.instagram.com/shevoy_off" target="_blank" rel="noopener">@shevoy_off</a></p>
+    </div>
+    <div>
+      <p class="footer-heading">Customer Care</p>
+      <button type="button" class="footer-link" data-nav="track">Track Order</button>
+      <button type="button" class="footer-link" data-nav="cancel">Cancel Order</button>
+      <button type="button" class="footer-link" data-nav="return">Return Order</button>
+      <button type="button" class="footer-link" data-nav="policies">Shipping, Returns &amp; Privacy Policies</button>
+    </div>
+    <div>
+      <p class="footer-heading">Contact Us</p>
+      <p id="footerContact">For order help, please use the Track / Cancel / Return pages with your Order ID.</p>
+    </div>
+  </div>
+  <p class="footer-bottom">&copy; <span id="year"></span> Shevoy Fashion. All rights reserved.</p>
+</footer>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
