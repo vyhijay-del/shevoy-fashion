@@ -255,7 +255,7 @@ window.PRODUCTS = [
     shipping: 0,
     margin: 60,
     returnDays: 7,
-    rating: 4.3,
+    rating: 4.4,
     sizes: ["Free Size"],
     colors: ["Black"],
     meeshoUrl: "https://www.meesho.com/wappler-coffee-frother-rechargeable-hand-blender-usb-milk-frother-with-stand-for-lattes-cappuccinos-matcha-electric-whisk-with-usb-cable-stand-manual-for-coffee-lovers/p/aeku8m",
