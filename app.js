@@ -573,13 +573,13 @@ function sendButtonsHTML(order, heading) {
       href="https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}">Send on WhatsApp</a>`);
   }
   if (emailConfigured()) {
-    buttons.push(`<a class="btn btn-outline"
-      href="mailto:${CONFIG.SUPPORT_EMAIL}?subject=${encodeURIComponent(heading + " - " + order.id)}&body=${encodeURIComponent(msg)}">Send by Email</a>`);
+    buttons.push(`<a class="btn btn-gold" style="font-size:17px;padding:14px 26px;"
+      href="mailto:${CONFIG.SUPPORT_EMAIL}?subject=${encodeURIComponent(heading + " - " + order.id)}&body=${encodeURIComponent(msg)}">Tap to Send Your Order</a>`);
   }
   if (!buttons.length) {
     return `<p class="note">Please save your Order ID. Our team will contact you on your mobile number to confirm this order.</p>`;
   }
-  return `<p style="margin-top:14px;">Please tap below to send your order details to ${esc(CONFIG.STORE_NAME)} for quick confirmation:</p>
+  return `<p style="margin-top:14px;"><strong>Tap below to send your order to ${esc(CONFIG.STORE_NAME)} — your order is confirmed only after this step:</strong></p>
           <div class="btn-row" style="justify-content:center;">${buttons.join("")}</div>`;
 }
 
@@ -645,7 +645,8 @@ function renderConfirmation(order) {
   }
   $("#confirmationCard").innerHTML = `
     <div class="success-tick">✓</div>
-    <h2>Thank You! Your Order Is Placed</h2>
+    <h2>Almost Done — One Last Step!</h2>
+    <p><strong>Your order reaches us only after you tap the button below and send it. Please do not close this page yet.</strong></p>
     <p>Please save your Order ID. You will need it to track, cancel or return this order.</p>
     <div class="order-id-box">Order ID: <strong>${esc(order.id)}</strong></div>
     <div class="detail-table">
