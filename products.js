@@ -360,7 +360,7 @@ window.PRODUCTS = [
     shipping: 0,
     margin: 140,
     returnDays: 7,
-    rating: 4.3,
+    rating: 4.2,
     sizes: ["Free Size"],
     colors: [],
     meeshoUrl: "https://www.meesho.com/pure-cotton-sambalpuri-printed-saree-pasapalli-ikat/p/7qj8k0",
